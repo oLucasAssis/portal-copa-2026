@@ -48,7 +48,6 @@ portal-copa-2026/
 │   ├── style.css
 │   └── script.js
 ├── README.md
-├── REVISAO.md
 └── .gitignore
 ```
 
