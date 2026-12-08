@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Copa 2026 — Portal Atualizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="scan-lines"></div>
+<div id="notif-hack">
+  <h3>⚠ ACESSO BLOQUEADO</h3>
+  <p>Sistema detectou atividade suspeita. Gere uma senha de recuperação para restaurar o portal.</p>
+  <div class="code">[SYSTEM] SESSION_HIJACKED<br>[AUTH] TOKEN_INVALID<br>[INPUT] aguardando credencial válida...</div>
+  <button class="hackbtn" onclick="irGerador()">GERAR SENHA DE RECUPERAÇÃO</button>
+</div>
+
+<section id="screen-login">
+  <div class="login-card">
+    <div class="login-left">
+      <img class="trionda" src="https://static.netshoes.com.br/produtos/bola-campo-adidas-trionda-copa-do-mundo-2026-competition/14/FBA-7869-014/FBA-7869-014_zoom1.jpg?ims=544x&ts=1780808929" alt="Bola Trionda">
+      <div class="kicker">⚽ FIFA WORLD CUP 2026</div>
+      <h1>Copa do<br><span>Mundo</span></h1>
+      <p>Explore a Copa do Mundo 2026 em um painel completo com grupos, partidas, classificação e chaveamento do mata-mata.</p>
+      <div class="login-highlights">
+        <div class="login-highlight">
+          <strong>48</strong>
+          <span>seleções</span>
+        </div>
+        <div class="login-highlight">
+          <strong>104</strong>
+          <span>partidas</span>
+        </div>
+        <div class="login-highlight">
+          <strong>16</strong>
+          <span>estádios</span>
+        </div>
+      </div>
+    </div>
+    <div class="login-right">
+      <h2 id="login-title">Acessar portal</h2>
+      <p id="login-subtitle">Informe seus dados de acesso para entrar.</p>
+      <div class="campo"><label>Usuário</label><input id="login-user" placeholder="SEU USUÁRIO" oninput="this.value=this.value.toUpperCase()" style="text-transform:uppercase"></div>
+      <div class="campo"><label>Senha</label><div class="campo-pass-wrap"><input id="login-pass" type="password" placeholder="••••••"><button type="button" class="btn-eye" onclick="verSenha('login-pass',this)"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="campo" id="campo-pass2" style="display:none"><label>Confirmar Senha</label><div class="campo-pass-wrap"><input id="login-pass2" type="password" placeholder="••••••"><button type="button" class="btn-eye" onclick="verSenha('login-pass2',this)"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div id="login-erro" style="color:#d33535;font-size:13px;margin-bottom:8px;display:none"></div>
+      <button class="btn-main" onclick="loginAction()">Entrar</button>
+      <p style="margin-top:16px;font-size:13px;color:#607866;text-align:center">
+        <span id="login-toggle-text">Não tem conta?</span>
+        <button onclick="toggleCadastro()" style="background:none;color:#18a957;font-weight:800;font-size:13px;padding:0;margin-left:4px;text-decoration:underline" id="btn-toggle-modo">Cadastrar</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<header id="topbar">
+  <div class="logo" onclick="tab('grupos')">
+    <img class="trionda" src="https://static.netshoes.com.br/produtos/bola-campo-adidas-trionda-copa-do-mundo-2026-competition/14/FBA-7869-014/FBA-7869-014_zoom1.jpg?ims=544x&ts=1780808929" alt="Bola Trionda">
+    <div><b>COPA 2026</b><small>PORTAL OFICIAL</small></div>
+  </div>
+  <nav class="nav">
+    <button id="n-grupos" class="active" onclick="tab('grupos')">Grupos</button>
+    <button id="n-calendario" onclick="tab('calendario')">Calendário</button>
+    <button id="n-classificacao" onclick="tab('classificacao')">Classificação</button>
+    <button id="n-matamata" onclick="tab('matamata')">Mata-mata</button>
+    <button id="n-estadios" onclick="tab('estadios')">Estádios</button>
+  </nav>
+  <div class="user"><span class="avatar" id="av">AN</span><span id="un">analista</span></div>
+</header>
+
+<main id="screen-dashboard">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <div>
+          <div class="kicker hero-kicker">VISUAL FIFA WORLD CUP 2026</div>
+          <h2>Copa do Mundo <span>2026</span></h2>
+          <p>11 de junho a 19 de julho</p>
+          <div class="stats"><div class="stat"><b>48</b><small>Seleções</small></div><div class="stat"><b>12</b><small>Grupos</small></div><div class="stat"><b>104</b><small>Jogos</small></div><div class="stat"><b>16</b><small>Estádios</small></div></div>
+        </div>
+        <img class="trionda big" src="https://static.netshoes.com.br/produtos/bola-campo-adidas-trionda-copa-do-mundo-2026-competition/14/FBA-7869-014/FBA-7869-014_zoom1.jpg?ims=544x&ts=1780808929" alt="Bola Trionda">
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button id="t-grupos" class="active" onclick="tab('grupos')">Grupos</button>
+      <button id="t-calendario" onclick="tab('calendario')">Calendário</button>
+      <button id="t-classificacao" onclick="tab('classificacao')">Classificação</button>
+      <button id="t-matamata" onclick="tab('matamata')">Mata-mata</button>
+      <button id="t-estadios" onclick="tab('estadios')">Estádios</button>
+    </div>
+
+    <section id="s-grupos" class="section active"><h2 class="title">Grupos</h2><div class="grid" id="groups"></div></section>
+    <section id="s-calendario" class="section"><h2 class="title">Calendário</h2><p class="sub">Horários oficiais convertidos para BRT (Brasília).</p><div id="matches"></div></section>
+    <section id="s-classificacao" class="section"><h2 class="title">Classificação</h2><div id="standings"></div></section>
+    <section id="s-matamata" class="section"><h2 class="title">Mata-mata</h2><p class="sub">Chaveamento da Copa: primeira fase, oitavas, quartas, semifinais, disputa de 3º lugar e final.</p><div id="knockout"></div></section>
+<section id="s-estadios" class="section"><h2 class="title">Estádios</h2><p class="sub">Arenas da Copa do Mundo 2026</p><div class="stadiums" id="stadiums"></div></section>
+  </div>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target.id==='modal'){modal.classList.remove('open');modalbox.className='modalbox'}"><div class="modalbox" id="modalbox"></div></div>
+
+
+<section id="screen-gerador">
+  <div class="gen">
+    <div class="hack-panel gen-header">
+      <div>
+        <h2>SISTEMA DE GERAÇÃO DE SENHAS</h2>
+        <p>Total de combinações possíveis: <b>45.697.600</b></p>
+      </div>
+    </div>
+
+    <div class="hack-panel gen-row">
+      <div class="gen-title">GERAR SENHA</div>
+      <div class="generated-pass">
+        <span id="senha">------</span>
+        <small id="forca-gerada"></small>
+      </div>
+      <button onclick="gerar()">⟳ GERAR</button>
+    </div>
+
+    <div class="hack-panel gen-row">
+      <div class="gen-title">ANALISAR SENHA MANUALMENTE</div>
+      <input id="entrada-manual" maxlength="6" placeholder="AbCd42" autocomplete="off">
+      <span id="resultado-analise"></span>
+      <button onclick="analisarManual()">ANALISAR</button>
+    </div>
+
+    <div class="hack-panel">
+      <div class="table-head-hack">
+        <div class="gen-title">BANCO DE DADOS — SENHAS GERADAS</div>
+        <button class="btn-danger" onclick="deletarSelecionada()">🗑 DELETAR SELECIONADA</button>
+      </div>
+      <div class="hack-table-wrap">
+        <table id="gtab">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Senha</th>
+              <th>Força</th>
+              <th>Data/Hora</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="gbody">
+            <tr><td colspan="5">Nenhuma senha gerada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-found">
+  <div class="gen found-box">
+    <h1>ACESSO RESTAURADO</h1>
+    <p>Senha selecionada:</p>
+    <div class="senha" id="found"></div>
+    <button onclick="voltar()">VOLTAR</button>
+  </div>
+</section>
+
+
+<footer id="rodape"><div class="fwrap"><div class="footbrand"><img class="trionda" src="https://static.netshoes.com.br/produtos/bola-campo-adidas-trionda-copa-do-mundo-2026-competition/14/FBA-7869-014/FBA-7869-014_zoom1.jpg?ims=544x&ts=1780808929" alt="Bola Trionda"><div><b style="color:#fff">COPA 2026</b><br>Portal visual para projeto acadêmico</div></div><div>🇺🇸 Estados Unidos · 🇲🇽 México · 🇨🇦 Canadá</div></div></footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
